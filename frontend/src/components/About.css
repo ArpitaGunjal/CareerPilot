@@ -1,0 +1,117 @@
+.about {
+    padding: 80px 40px;
+    background-color: #f6f4ff;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-label {
+    color: #635bdb;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    color: #111827;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.about-content p {
+    font-size: 17px;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.about-benefits {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #334155;
+}
+
+.about-benefits li span {
+    color: #635bdb;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.about-card {
+    background-color: white;
+    padding: 32px;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 30px rgba(99, 91, 219, 0.08);
+}
+
+.about-card h3 {
+    font-size: 24px;
+    color: #111827;
+    margin-bottom: 28px;
+}
+
+.journey-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.journey-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background-color: #eeecff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.journey-step h4 {
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.journey-step p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about {
+        padding: 50px 20px;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+}
