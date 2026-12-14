@@ -55,3 +55,10 @@ font-weight: 700;
 .signup-btn:hover {
     background-color: #4f46b5;
 }
+.login-btn,
+.signup-btn{
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-size: 14px;
+}

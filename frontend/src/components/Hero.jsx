@@ -1,4 +1,5 @@
 import "./Hero.css";
+import {Link} from "react-router-dom";
 function Hero(){
     return(
         <section id="home" className="hero">
@@ -9,7 +10,7 @@ function Hero(){
             </h1>
                 <p className="hero-description">Track job applications, improve your skills and prepare for your dream job - all in one place</p>
                 <div className="hero-buttons">
-                    <button className="get-started-btn">Get Started</button>
+                    <Link to="/signup" className="get-started-btn">Get Started</Link>
                     <a href="#features" className="explore-btn">Explore Features</a>
                 </div>
             

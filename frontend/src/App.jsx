@@ -1,17 +1,17 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Features from "./components/Features";
-import About from "./components/About";
-import Footer from "./components/Footer";
+import {BrowserRouter,Routes,Route} from "react-router-dom";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
 function App(){
   return(
-    <div>
-      <Navbar></Navbar>
-      <Hero></Hero>
-    <Features></Features>
-    <About></About>
-    <Footer></Footer>
-    </div>
+    <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home></Home>}></Route>
+      <Route path="/login" element={<Login></Login>}></Route>
+      <Route path="/signup" element={<Signup></Signup>}></Route>
+    </Routes>
+  </BrowserRouter>
   );
 }
 export default App;

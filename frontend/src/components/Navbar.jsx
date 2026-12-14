@@ -1,4 +1,5 @@
 import "./Navbar.css";
+import {Link} from "react-router-dom";
 function Navbar(){
     return(
         <nav className="navbar">
@@ -10,8 +11,9 @@ function Navbar(){
                 
             </ul>
             <div className="nav-buttons">
-                <button className="login-btn">Login</button>
-                <button className="signup-btn">Sign Up</button>
+                <Link to="/login" className="login-btn">Login</Link>
+                <Link to="/signup" className="signup-btn">Signup</Link>
+
             </div>
             
         </nav>
