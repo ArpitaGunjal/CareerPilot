@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./Auth.css";
 
 function Signup() {
+
+    const navigate = useNavigate();
+    const { signup } = useAuth();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -13,8 +17,11 @@ function Signup() {
 
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
+    // Handle input changes
     const handleChange = (e) => {
+
         setFormData((prev) => ({
             ...prev,
             [e.target.name]: e.target.value
@@ -23,26 +30,63 @@ function Signup() {
         setError("");
     };
 
-    const handleSubmit = (e) => {
+    // Handle signup
+    const handleSubmit = async (e) => {
+
         e.preventDefault();
 
+        setError("");
+
+        // Validate name
         if (!formData.name.trim()) {
             setError("Please enter your name.");
             return;
         }
 
+        // Validate password
         if (formData.password.length < 8) {
-            setError("Password must contain at least 8 characters.");
+            setError(
+                "Password must contain at least 8 characters."
+            );
             return;
         }
 
+        // Check matching passwords
         if (formData.password !== formData.confirmPassword) {
             setError("Passwords do not match.");
             return;
         }
 
-        setError("");
-        alert("Signup form submitted successfully!");
+        try {
+
+            setLoading(true);
+
+            // Send signup request to backend
+            await signup({
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                password: formData.password
+            });
+
+            // Redirect to login page
+            navigate("/login", {
+                replace: true,
+                state: {
+                    message: "Account created successfully! Please log in."
+                }
+            });
+
+        } catch (error) {
+
+            setError(
+                error.response?.data?.message ||
+                "Registration failed. Please try again."
+            );
+
+        } finally {
+
+            setLoading(false);
+        }
     };
 
     return (
@@ -63,7 +107,10 @@ function Signup() {
                 <form onSubmit={handleSubmit}>
 
                     <div className="form-group">
-                        <label htmlFor="name">Full Name</label>
+
+                        <label htmlFor="name">
+                            Full Name
+                        </label>
 
                         <input
                             id="name"
@@ -72,12 +119,17 @@ function Signup() {
                             placeholder="Enter your full name"
                             value={formData.name}
                             onChange={handleChange}
+                            autoComplete="name"
                             required
                         />
+
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="email">Email Address</label>
+
+                        <label htmlFor="email">
+                            Email Address
+                        </label>
 
                         <input
                             id="email"
@@ -86,12 +138,17 @@ function Signup() {
                             placeholder="Enter your email"
                             value={formData.email}
                             onChange={handleChange}
+                            autoComplete="email"
                             required
                         />
+
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password">Password</label>
+
+                        <label htmlFor="password">
+                            Password
+                        </label>
 
                         <div className="password-container">
 
@@ -102,21 +159,26 @@ function Signup() {
                                 placeholder="Create a password"
                                 value={formData.password}
                                 onChange={handleChange}
+                                autoComplete="new-password"
                                 required
                             />
 
                             <button
                                 type="button"
                                 className="password-toggle"
-                                onClick={() => setShowPassword(!showPassword)}
+                                onClick={() =>
+                                    setShowPassword(!showPassword)
+                                }
                             >
                                 {showPassword ? "Hide" : "Show"}
                             </button>
 
                         </div>
+
                     </div>
 
                     <div className="form-group">
+
                         <label htmlFor="confirmPassword">
                             Confirm Password
                         </label>
@@ -128,8 +190,10 @@ function Signup() {
                             placeholder="Confirm your password"
                             value={formData.confirmPassword}
                             onChange={handleChange}
+                            autoComplete="new-password"
                             required
                         />
+
                     </div>
 
                     {error && (
@@ -138,18 +202,30 @@ function Signup() {
                         </p>
                     )}
 
-                    <button type="submit" className="auth-btn">
-                        Create Account
+                    <button
+                        type="submit"
+                        className="auth-btn"
+                        disabled={loading}
+                    >
+                        {loading
+                            ? "Creating Account..."
+                            : "Create Account"}
                     </button>
 
                 </form>
 
                 <p className="auth-footer">
+
                     Already have an account?{" "}
-                    <Link to="/login">Login</Link>
+
+                    <Link to="/login">
+                        Login
+                    </Link>
+
                 </p>
 
             </div>
+
         </div>
     );
 }
