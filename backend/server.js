@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import jobRoutes from "./routes/jobRoutes.js";
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use(cookieParser());
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+app.use("/api/jobs", jobRoutes);
 
 // Root route
 app.get("/", (req, res) => {

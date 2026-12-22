@@ -13,6 +13,7 @@ import ComingSoon from "./pages/ComingSoon";
 
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Jobs from "./pages/Jobs";
 
 function App() {
 
@@ -59,7 +60,7 @@ function App() {
                         path="/jobs"
                         element={
                             <ProtectedRoute>
-                                <ComingSoon title="Job Tracker" />
+                                 <Jobs />
                             </ProtectedRoute>
                         }
                     />

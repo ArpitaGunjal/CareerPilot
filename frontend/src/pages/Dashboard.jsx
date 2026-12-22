@@ -17,24 +17,57 @@ import DashboardLayout from "../components/DashboardLayout";
 import StatCard from "../components/StatCard";
 
 import "./Dashboard.css";
-
+import { useState, useEffect } from "react";
+import { getJobs } from "../services/jobService";
 function Dashboard() {
 
     const { user } = useAuth();
+    const [jobCount, setJobCount] = useState(null);
+
+useEffect(() => {
+
+    let active = true;
+
+    const fetchJobCount = async () => {
+
+        try {
+
+            const data = await getJobs();
+
+            if (active) {
+                setJobCount(data.jobs.length);
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Failed to fetch job count:",
+                error.message
+            );
+        }
+    };
+
+    fetchJobCount();
+
+    return () => {
+        active = false;
+    };
+
+}, []);
 
     const firstName =
         user?.name?.trim().split(/\s+/)[0] || "User";
 
     const stats = [
         {
-            id: 1,
-            title: "Job Applications",
-            value: 0,
-            icon: BriefcaseBusiness,
-            color: "#635bdb",
-            background: "#eeecff",
-            description: "Applications tracked"
-        },
+    id: 1,
+    title: "Job Applications",
+    value: jobCount ?? "—",
+    icon: BriefcaseBusiness,
+    color: "#635bdb",
+    background: "#eeecff",
+    description: "Applications tracked"
+},
         {
             id: 2,
             title: "DSA Problems",

@@ -2,7 +2,6 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import generateToken from "../utils/generateToken.js";
-
 export const signup = async (req, res) => {
     try {
         const { name, email, password } = req.body || {};
